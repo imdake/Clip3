@@ -1,0 +1,64 @@
+# SwiftPM、Xcode 和本机构建产物
+.build/
+build/
+DerivedData/
+.DS_Store
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+/Artifacts/
+*.xcarchive/
+*.xcresult/
+*.dSYM/
+*.app/
+*.dmg
+*.log
+
+# 本机签名、服务配置与调试时复制出来的历史文件
+/Config/LocalSigning.sha1
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+*.provisionprofile
+*.keychain-db
+*.sqlite
+*.sqlite-*
+*.clip
+
+# 本机签名配置的备份、密钥与身份文件
+/Config/LocalSigning.sha1.*
+/Config/LocalSigning.sha1~
+*.pfx
+*.key
+*.keychain
+*.cer
+*.crt
+*.csr
+*.certSigningRequest
+*.local.xcconfig
+.envrc
+
+# 本地数据库、崩溃报告、性能跟踪和编辑器备份
+*.db
+*.db-*
+*.sqlite3
+*.sqlite3-*
+*.crash
+*.ips
+*.trace/
+*.swp
+*.bak
+._*
+/.vscode/
+/.idea/
+
+# 打包产物和录屏可能包含本机信息。发布材料放在 Artifacts/，不要提交到源码。
+*.zip
+*.pkg
+*.mov
+*.mp4
+*.m4v

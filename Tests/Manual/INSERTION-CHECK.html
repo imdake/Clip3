@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Clip3 · 网页插入测试</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.55 -apple-system, BlinkMacSystemFont, sans-serif;
+          --soft: color-mix(in srgb, CanvasText 58%, Canvas); --edge: color-mix(in srgb, CanvasText 17%, Canvas); }
+  body { margin: 0 auto; max-width: 660px; padding: clamp(20px, 5vw, 52px) 20px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -.4px; }
+  p { margin: 8px 0 22px; color: var(--soft); }
+  section { margin: 18px 0; }
+  header { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; margin-bottom: 7px; gap: 6px; }
+  label { font-weight: 600; }
+  output, footer { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  input, textarea, [contenteditable] { box-sizing: border-box; width: 100%; display: block; resize: vertical;
+     border: 1px solid var(--edge); border-radius: 9px; padding: 10px 12px; font: inherit;
+     color: CanvasText; background: color-mix(in srgb, CanvasText 3%, Canvas); overflow-wrap: anywhere; }
+  textarea, [contenteditable] { min-height: 96px; }
+  section:focus-within output { color: light-dark(#075fbd,#77bcff); }
+  :focus { outline: 2px solid Highlight; outline-offset: 1px; }
+  footer { border-top: 1px solid var(--edge); margin-top: 26px; padding-top: 14px; }
+  kbd { font: 600 .95em -apple-system, sans-serif; color: CanvasText; }
+</style>
+<main>
+  <h1>Clip3 · 网页插入测试</h1>
+  <p>选中任意框里的 A，按 <kbd>⌥V</kbd>，用方向键选中一条测试文字，按 <kbd>⌘↩</kbd> 插入。检查 A 是否只被替换一次，左右两边的字应保持原样。也可把光标放在 A 右侧，检查新文字是否只出现在 A 和「右」之间。</p>
+  <p>「设置 → 通用 → 单击历史项」为「插入」时，也可以单击文字记录或按回车测试。选择「复制」或「预览」时，请用 <kbd>⌘↩</kbd> 测试纯文本插入。</p>
+  <section>
+    <header><label for="line">单行输入框</label><output></output></header>
+    <input id="line" value="左A右" autocomplete="off" spellcheck="false">
+  </section>
+  <section>
+    <header><label for="lines">多行文本框</label><output></output></header>
+    <textarea id="lines" autocomplete="off" spellcheck="false">左A右</textarea>
+  </section>
+  <section>
+    <header><label id="chatLabel">富文本聊天框</label><output></output></header>
+    <div id="chat" role="textbox" aria-labelledby="chatLabel" aria-multiline="true" contenteditable="true" spellcheck="false">左A右</div>
+  </section>
+  <footer>只显示本页收到的事件次数。直接写入可能没有粘贴事件，请以输入框里的实际文字为准。本页不会主动读取剪贴板、保存或发送内容。刷新可重置。</footer>
+</main>
+<script>
+  // 仅记录事件和焦点状态。既不读事件里的文本，也不截获快捷键或主动抢回焦点。
+  // 浏览器失去前台时 activeElement 仍可能是原输入框，因此还要检查文档焦点。
+  for (const section of document.querySelectorAll("section")) {
+    const field = section.querySelector("input, textarea, [contenteditable]");
+    const status = section.querySelector("output");
+    let pasted = 0, edited = 0;
+    function refresh() {
+      const focused = document.hasFocus() && document.activeElement === field;
+      status.textContent = (focused ? "当前焦点" : "未聚焦") + " · 粘贴 " + pasted + " 次 · 输入 " + edited + " 次";
+    }
+    field.addEventListener("paste", () => { pasted++; refresh(); });
+    field.addEventListener("input", () => { edited++; refresh(); });
+    for (const type of ["focus", "blur"]) {
+      field.addEventListener(type, refresh);
+      window.addEventListener(type, refresh);
+    }
+    refresh();
+  }
+</script>
+</html>
